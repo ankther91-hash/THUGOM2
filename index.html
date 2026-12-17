@@ -367,15 +367,17 @@
       input.value = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&",
-        "<": "<",
-        ">": ">",
-        '"': """,
-        "'": "'"
-      }[m]));
-    }
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, function (m) {
+    const code = m.charCodeAt(0);
+    if (code === 38) return "&amp;";
+    if (code === 60) return "&lt;";
+    if (code === 62) return "&gt;";
+    if (code === 34) return "&quot;";
+    if (code === 39) return "&#39;";
+    return m;
+  });
+}
 
     function renderLeaderboard(rows) {
       const tbody = document.getElementById("lbBody");
